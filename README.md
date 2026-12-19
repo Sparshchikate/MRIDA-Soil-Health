@@ -1,109 +1,87 @@
+# MRIDA | मृदा
 
-# MRIDA
+**Soil Health & Climate Resilience Portal**
 
-Measure. Restore. Regenerate.
+An uncertainty-aware, climate-adaptive soil health assessment and budget-constrained restoration decision-support system for smallholder farmers.
 
-A soil-health assessment and restoration decision-support
-prototype for smallholder farmers.
+Developed by Team SASYA at EL NIÑO 2026.
 
-Developed by Team SASYA for the El Niño Hackathon 2026.
+## Overview
 
-## Problem Statement
+MRIDA integrates soil health indexing, climate stress simulation and restoration optimization into a multilingual, offline-capable platform.
 
-PS 2.2 - Soil Health Indexing and Restoration.
+The system explicitly accounts for missing soil measurements and recommends interventions within the farmer's available budget.
 
-Farmers often lack accessible soil-health information
-and affordable, practical restoration guidance.
+**Problem Statement:** PS 2.2 — Soil Health Indexing and Restoration  
+**Pilot Region:** Balapur, Akola, Maharashtra, India
 
-MRIDA aims to simplify this decision-making process.
+## Core Features
 
-## Features
+- Visual farmer assessment.
+- Quantitative expert assessment.
+- Uncertainty-aware soil health indexing.
+- Rainfall deficit and heat stress simulation.
+- Budget-constrained restoration optimization.
+- English, Marathi and Hindi support.
+- Offline operation and printable reports.
 
-- Interactive farmer-friendly interface
-- Marathi, Hindi and English language support
-- Experimental soil-health assessment
-- Missing measurement and uncertainty assessment
-- Climate stress simulation
-- Budget-constrained restoration planning
-- Scientific expert mode
-- Printable restoration guidance
-- Offline operation
+## Methodology
 
-## Regional Reference
+Soil measurements → Health assessment → Uncertainty estimation → Climate stress simulation → Restoration optimization.
 
-Balapur, Akola, Maharashtra.
+The experimental model incorporates chemical, physical and biological soil health indicators.
 
-Historical soil measurements from the 2019 PDKV study:
+## Experimental Results
 
-| Parameter | Mean value |
+Simulated assessment for a one-acre farm with a ₹5,000 budget.
+
+| Parameter | Result |
 |---|---:|
-| Organic carbon | 5.88 g/kg |
-| Soil pH | 8.03 |
-| Electrical conductivity | 0.30 dS/m |
+| Soil Health Index | 31–51 / 100 |
+| Indicator Coverage | 80% |
+| Climate Stress | 52% |
+| Simulated Resilience | 22.9–37.7 |
+| Restoration Cost | ₹3,743 |
+| Remaining Budget | ₹1,257 |
 
-These are historical tehsil averages, not current
-measurements of an individual farm.
+## Repository Structure
 
-## Technical Implementation
+- `index.html` — Application interface
+- `style.css` — Interface styling
+- `app.js` — Application logic
+- `engine.js` — Scientific and optimization engine
+- `language.js` — Multilingual support
+- `test.html` — Software testing
+- `assets/` — Visual resources
 
-MRIDA uses HTML, CSS and JavaScript.
+## Usage
 
-The restoration engine compares possible combinations
-of five interventions within the available budget.
+Open `index.html` in a modern web browser.
 
-No external API or server is required for the
-intended offline operation.
+Open `test.html` to access the software testing interface.
 
-## Running the Project
+No additional dependencies or external AI APIs are required.
 
-1. Download all project files.
-2. Keep them in the same folder.
-3. Open index.html in Chrome or Edge.
+## Research Foundation
 
-## Project Structure
-
-- index.html - Application interface
-- style.css - Visual design
-- engine.js - Assessment and optimization
-- language.js - Language dictionary
-- app.js - Application logic
-- test.html - Software testing
-- README.md - Documentation
-
-## Scientific Reference
-
-Katkar, R. N., Lakhe, S. R., Hadole, S. S.
-and Sarap, P. A. (2019).
-
-Assessment of Spatial Variability of Major and
-Micro Nutrients in Soils of Akola District of
-Maharashtra, India.
-
-PKV Research Journal, Volume 43(1).
+- [Government of India — Soil Health Card](https://soilhealth.dac.gov.in/)
+- [Cornell University — Soil Health Laboratory](https://soilhealthlab.cals.cornell.edu/)
+- [FAO — Global Soil Partnership](https://www.fao.org/global-soil-partnership/)
 
 ## Limitations
 
-- Soil-health scoring weights are experimental.
-- Intervention costs are planning estimates.
-- Climate scenarios are illustrative, not forecasts.
-- Restoration benefits require field validation.
-- Historical averages cannot replace soil testing.
-- Integrated software testing is pending.
+MRIDA is an experimental research prototype. Model coefficients, intervention costs and restoration effectiveness require scientific calibration and agricultural field validation.
 
-MRIDA provides preliminary decision support and
-does not replace professional agricultural advice.
+Developed with AI-assisted programming and research support.
 
-## Development
+## Team SASYA
 
-Team SASYA developed this hackathon prototype
-with AI-assisted programming and research support.
+- Sparsh Chikate
+- Aakash Doddipelliwar
+- Yash Kumbhare
+- Shreyash Uparwat
 
-## Team
+**Tulsiramji Gaikwad-Patil College of Engineering and Technology (TGPCET)**  
+Nagpur, Maharashtra, India.
 
-- Sparsh
-- Aakash
-- Shreyash
-- Yash
-
-El Niño Hackathon 2026
-TGPCET, Nag
+EL NIÑO 2026 | 19 December 2026
