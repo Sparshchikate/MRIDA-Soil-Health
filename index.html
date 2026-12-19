@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#244b36">
+    <title>MRIDA | Team SASYA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="topline">TEAM SASYA <span>EL NIÑO 2026 · RESEARCH PROTOTYPE</span></div>
+    <header>
+        <a class="brand" href="index.html"><span class="seal">✳</span><span>MRIDA | मृदा<small id="subtitle">Soil Health & Climate Resilience Portal</small></span></a>
+
+        <div class="language">
+            <span>🌐</span>
+            <select id="lang" aria-label="Language">
+                <option value="mr" selected>मराठी</option>
+                <option value="hi">हिन्दी</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <nav class="portalnav"><a href="index.html" id="navhome">Home</a><a href="#screen" id="navassess">Assessment</a><a href="#regional" id="navregion">Regional data</a></nav>
+    <main>
+        <div class="location">📍 Balapur, Akola</div>
+
+        <div class="mode-switch">
+            <button id="farmer" class="active">
+                शेतकरी
+            </button>
+            <button id="expert">
+                Expert
+            </button>
+        </div>
+
+        <section id="screen"></section>
+
+        <section class="regional" id="regional">
+            <small>2019 · BALAPUR · PDKV</small>
+
+            <div class="metrics">
+                <div>
+                    <strong>5.88</strong>
+                    <span>SOC (g/kg)</span>
+                </div>
+
+                <div>
+                    <strong>8.03</strong>
+                    <span>pH</span>
+                </div>
+
+                <div>
+                    <strong>0.30</strong>
+                    <span>EC (dS/m)</span>
+                </div>
+            </div>
+
+            <p id="historical"></p>
+        </section>
+    </main>
+
+    <footer>
+        <strong>mrida.</strong>
+        <p>Measure. Restore. Regenerate.</p>
+        <small>TEAM SASYA · EL NIÑO 2026</small><p id="disclaimer">Academic prototype — not an official government service.</p>
+    </footer>
+
+    <script src="engine.js"></script>
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>

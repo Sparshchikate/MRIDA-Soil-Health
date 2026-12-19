@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRIDA | Technical Validation</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f0;
+    color: #234536;
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+button, a.button {
+    display: inline-block;
+    background: #234536;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.result {
+    padding: 14px;
+    border-bottom: 1px solid #ddd;
+}
+
+.pass { color: #218348; }
+.fail { color: #c0392b; }
+
+label {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+small { color: #666; }
+</style>
+</head>
+
+<body>
+
+<h1>mrida.</h1>
+<p>Technical Validation | Team SASYA</p>
+
+<div class="card">
+    <h2>Automated Software Tests</h2>
+    <h1 id="summary">Not tested</h1>
+    <button onclick="runTests()">Run Tests</button>
+    <div id="results"></div>
+</div>
+
+<div class="card">
+    <h2>Interactive Application Testing</h2>
+    <p>Confirm each feature after testing it manually.</p>
+
+    <label>
+        <input type="checkbox">
+        Website opens successfully
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Marathi language works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Hindi language works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        English language works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Farmer questionnaire works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Restoration recommendations appear
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Recommended cost stays within budget
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Expert mode works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Missing measurements are identified
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Print report works
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Application works offline
+    </label>
+
+    <h3 id="manualSummary">0 / 11 verified</h3>
+
+    <a class="button" href="index.html">
+        Open MRIDA
+    </a>
+</div>
+
+<div class="card">
+    <h2>Validation Scope</h2>
+    <p>
+        These tests evaluate software availability,
+        translation consistency and manually verified
+        application functionality.
+    </p>
+
+    <small>
+        Software testing does not establish agronomic
+        accuracy, scientific calibration or field validation.
+    </small>
+</div>
+
+<script src="engine.js"></script>
+<script src="language.js"></script>
+
+<script>
+function runTests() {
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    let passed = 0;
+    let total = 0;
+
+    function test(name, condition) {
+        total++;
+
+        let success = false;
+
+        try {
+            success = Boolean(condition());
+        } catch (error) {
+            success = false;
+        }
+
+        if (success) passed++;
+
+        const row = document.createElement("div");
+        row.className = "result " +
+            (success ? "pass" : "fail");
+
+        row.textContent =
+            (success ? "PASS — " : "FAIL — ") + name;
+
+        results.appendChild(row);
+    }
+
+    test("Assessment engine loaded", () =>
+        typeof assess === "function"
+    );
+
+    test("Optimization engine loaded", () =>
+        typeof optimize === "function"
+    );
+
+    test("Five restoration interventions available", () =>
+        typeof options !== "undefined" &&
+        options.length === 5
+    );
+
+    test("Translation dictionary loaded", () =>
+        typeof words !== "undefined"
+    );
+
+    test("Marathi dictionary available", () =>
+        Array.isArray(words.mr) &&
+        words.mr.length > 0
+    );
+
+    test("Hindi dictionary available", () =>
+        Array.isArray(words.hi) &&
+        words.hi.length > 0
+    );
+
+    test("English dictionary available", () =>
+        Array.isArray(words.en) &&
+        words.en.length > 0
+    );
+
+    test("Translation lengths are consistent", () =>
+        words.en.length === words.mr.length &&
+        words.en.length === words.hi.length
+    );
+
+    test("No empty translation entries", () =>
+        ["en", "mr", "hi"].every(lang =>
+            words[lang].every(value =>
+                typeof value === "string" &&
+                value.trim().length > 0
+            )
+        )
+    );
+
+    document.getElementById("summary").textContent =
+        passed + " / " + total + " tests passed";
+}
+
+const checks = document.querySelectorAll(
+    'input[type="checkbox"]'
+);
+
+checks.forEach(check => {
+    check.addEventListener("change", () => {
+        const verified = [...checks].filter(
+            item => item.checked
+        ).length;
+
+        document.getElementById(
+            "manualSummary"
+        ).textContent =
+            verified + " / " + checks.length + " verified";
+    });
+});
+
+runTests();
+</script>
+
+</body>
+</html>
